@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">✅</div>
+        <div>
+          <h1 class="app-title">My Tasks</h1>
+          <p class="app-subtitle">Stay focused, stay productive</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat-box">
+          <span id="total-count">0</span>
+          <small>Total</small>
+        </div>
+        <div class="stat-box accent">
+          <span id="done-count">0</span>
+          <small>Done</small>
+        </div>
+      </div>
+    </header>
+
+    <!-- Add Task Form -->
+    <div class="add-task-card">
+      <h2 class="section-label">Add New Task</h2>
+      <div class="form-row">
+        <input type="text" id="task-input" class="task-input" placeholder="What needs to be done?" maxlength="120"/>
+      </div>
+      <div class="form-row two-col">
+        <div class="input-group">
+          <label>📅 Date</label>
+          <input type="date" id="task-date" class="field-input"/>
+        </div>
+        <div class="input-group">
+          <label>⏰ Time</label>
+          <input type="time" id="task-time" class="field-input"/>
+        </div>
+        <div class="input-group">
+          <label>🏷 Priority</label>
+          <select id="task-priority" class="field-input">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn-add" id="add-btn">+ Add Task</button>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+    </div>
+
+    <!-- Task List -->
+    <div class="task-list" id="task-list">
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">📋</div>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3>Edit Task</h3>
+      <input type="text" id="edit-input" class="task-input" placeholder="Task name"/>
+      <div class="form-row two-col" style="margin-top:12px">
+        <div class="input-group">
+          <label>📅 Date</label>
+          <input type="date" id="edit-date" class="field-input"/>
+        </div>
+        <div class="input-group">
+          <label>⏰ Time</label>
+          <input type="time" id="edit-time" class="field-input"/>
+        </div>
+        <div class="input-group">
+          <label>🏷 Priority</label>
+          <select id="edit-priority" class="field-input">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-cancel" id="modal-cancel">Cancel</button>
+        <button class="btn-add" id="modal-save">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
